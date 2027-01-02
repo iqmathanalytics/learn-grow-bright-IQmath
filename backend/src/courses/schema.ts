@@ -55,3 +55,33 @@ export const courseLessons = mysqlTable(
   },
   (table) => [uniqueIndex("course_lessons_position_idx").on(table.moduleId, table.position)],
 );
+
+export const courseEnrollments = mysqlTable(
+  "course_enrollments",
+  {
+    id: id().primaryKey(),
+    studentId: id("student_id").notNull(),
+    courseId: id("course_id").notNull(),
+    joinedAt: moment("joined_at").notNull(),
+  },
+  (table) => [
+    uniqueIndex("course_enrollments_student_course_idx").on(table.studentId, table.courseId),
+    index("course_enrollments_course_idx").on(table.courseId),
+  ],
+);
+
+export const courseLessonProgress = mysqlTable(
+  "course_lesson_progress",
+  {
+    id: id().primaryKey(),
+    enrollmentId: id("enrollment_id").notNull(),
+    lessonId: id("lesson_id").notNull(),
+    completedAt: moment("completed_at").notNull(),
+  },
+  (table) => [
+    uniqueIndex("course_lesson_progress_enrollment_lesson_idx").on(
+      table.enrollmentId,
+      table.lessonId,
+    ),
+  ],
+);

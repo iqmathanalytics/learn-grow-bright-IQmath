@@ -65,11 +65,18 @@ describe("Course migration compatibility", () => {
 
     try {
       // Recreate the old schema in this isolated test database.
+
+      // Recreate the old schema in this isolated test database.
+      await legacy.pool.query("DROP TABLE course_lesson_progress");
+      await legacy.pool.query("DROP TABLE course_enrollments");
       await legacy.pool.query("DROP TABLE course_lessons");
       await legacy.pool.query("DROP TABLE course_modules");
       await legacy.pool.query("DROP TABLE courses");
 
-      await legacy.pool.query("DELETE FROM schema_migrations WHERE id = ?", ["0003_courses"]);
+      await legacy.pool.query("DELETE FROM schema_migrations WHERE id IN (?, ?)", [
+        "0003_courses",
+        "0004_course_progress",
+      ]);
 
       vi.useFakeTimers({
         toFake: ["Date"],
@@ -84,7 +91,7 @@ describe("Course migration compatibility", () => {
 
       const before = await publish(legacy.db, owner, competitionId);
 
-      expect(await runMigrations(legacy.pool)).toEqual(["0003_courses"]);
+      expect(await runMigrations(legacy.pool)).toEqual(["0003_courses", "0004_course_progress"]);
 
       const after = await getMyCompetition(legacy.db, owner, competitionId);
 

@@ -39,3 +39,31 @@ export const COURSE_SCHEMA_STATEMENTS = [
       ON DELETE CASCADE
   )`,
 ];
+
+export const COURSE_PROGRESS_SCHEMA_STATEMENTS = [
+  `CREATE TABLE IF NOT EXISTS course_enrollments (
+    id VARCHAR(36) PRIMARY KEY NOT NULL,
+    student_id VARCHAR(36) NOT NULL,
+    course_id VARCHAR(36) NOT NULL,
+    joined_at DATETIME(3) NOT NULL,
+    UNIQUE KEY course_enrollments_student_course_idx (student_id, course_id),
+    KEY course_enrollments_course_idx (course_id),
+    CONSTRAINT course_enrollments_student_fk
+      FOREIGN KEY (student_id) REFERENCES users(id)
+      ON DELETE CASCADE,
+    CONSTRAINT course_enrollments_course_fk
+      FOREIGN KEY (course_id) REFERENCES courses(id)
+      ON DELETE CASCADE
+  )`,
+
+  `CREATE TABLE IF NOT EXISTS course_lesson_progress (
+    id VARCHAR(36) PRIMARY KEY NOT NULL,
+    enrollment_id VARCHAR(36) NOT NULL,
+    lesson_id VARCHAR(36) NOT NULL,
+    completed_at DATETIME(3) NOT NULL,
+    UNIQUE KEY course_lesson_progress_enrollment_lesson_idx (enrollment_id, lesson_id),
+    CONSTRAINT course_lesson_progress_enrollment_fk
+      FOREIGN KEY (enrollment_id) REFERENCES course_enrollments(id)
+      ON DELETE CASCADE
+  )`,
+];

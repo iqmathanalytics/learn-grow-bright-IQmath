@@ -1,6 +1,9 @@
 import { PLATFORM_SCHEMA_STATEMENTS } from "./platform-schema-sql.ts";
 import { SCHEMA_STATEMENTS } from "./schema-sql.ts";
-import { COURSE_SCHEMA_STATEMENTS } from "./courses/schema-sql.ts";
+import {
+  COURSE_SCHEMA_STATEMENTS,
+  COURSE_PROGRESS_SCHEMA_STATEMENTS,
+} from "./courses/schema-sql.ts";
 
 // `scripts/db-migrate.mjs` loads this file with plain Node, so imports here and in the files it
 // reaches are relative and carry their extension.
@@ -15,6 +18,10 @@ export const MIGRATIONS: readonly Migration[] = [
   { id: "0001_admin_and_question_bank", statements: SCHEMA_STATEMENTS },
   { id: "0002_competition_platform", statements: PLATFORM_SCHEMA_STATEMENTS },
   { id: "0003_courses", statements: COURSE_SCHEMA_STATEMENTS },
+  {
+    id: "0004_course_progress",
+    statements: COURSE_PROGRESS_SCHEMA_STATEMENTS,
+  },
 ];
 
 interface QueryClient {

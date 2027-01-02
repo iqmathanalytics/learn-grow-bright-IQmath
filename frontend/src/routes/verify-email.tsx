@@ -19,7 +19,7 @@ export const Route = createFileRoute("/verify-email")({
 });
 
 function VerifyEmailPage() {
-  const { next } = Route.useSearch();
+  const { next, error } = Route.useSearch();
   const { ready, user } = useSession();
   const destination = next ?? "/dashboard";
 
@@ -29,6 +29,18 @@ function VerifyEmailPage() {
       <AuthCard title="Your email is confirmed" intro="You can now enter competitions and host your own.">
         <Button asChild size="xl" className="w-full">
           <AppLink href={destination}>Continue</AppLink>
+        </Button>
+      </AuthCard>
+    );
+  }
+  if (!user && !error) {
+    return (
+      <AuthCard
+        title="Log in to continue"
+        intro="Log in to see your account. If your email still needs to be confirmed, you can get a new link there."
+      >
+        <Button asChild size="xl" className="w-full">
+          <AppLink href={loginPath(destination)}>Log in</AppLink>
         </Button>
       </AuthCard>
     );
